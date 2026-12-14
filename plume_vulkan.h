@@ -313,6 +313,11 @@ namespace plume {
         const VulkanPipelineLayout *activeGraphicsPipelineLayout = nullptr;
         const VulkanPipelineLayout *activeRaytracingPipelineLayout = nullptr;
         VkRenderPass activeRenderPass = VK_NULL_HANDLE;
+        // A pipeline whose creation failed has a null handle (e.g. a driver shader compiler bug).
+        // Binding it crashes some drivers, so the bind and the work that depends on it are skipped.
+        bool computePipelineValid = true;
+        bool graphicsPipelineValid = true;
+        bool raytracingPipelineValid = true;
 
         VulkanCommandList(VulkanCommandQueue *queue);
         ~VulkanCommandList() override;
